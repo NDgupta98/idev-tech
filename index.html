@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>idev-tech | JSON Formatter, JSON/XML to Java POJO & Java Decompiler</title>
+    <meta name="description" content="Free online developer utilities: JSON Formatter & Validator, JSON and XML to Java POJO / Record generator, and Java .class file inspector.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="container nav-wrap">
+        <a href="index.html" class="brand">idev-tech<span>.dev</span></a>
+        <nav class="tabs">
+            <button onclick="switchTab('formatter')" id="tab-formatter" class="tab-btn active">JSON Formatter</button>
+            <button onclick="switchTab('pojo')" id="tab-pojo" class="tab-btn">JSON / XML to Java POJO</button>
+            <button onclick="switchTab('decompiler')" id="tab-decompiler" class="tab-btn">Java Decompiler (.class)</button>
+            <a href="image-resizer.html" class="tab-btn" style="text-decoration: none;">Image Resizer ↗</a>
+
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <!-- TOOL 1: JSON FORMATTER -->
+    <section id="panel-formatter" class="tool-panel">
+        <h1>JSON Formatter & Validator</h1>
+        <p class="subtitle">Beautify, minify, and validate JSON strings instantly inside your browser.</p>
+        <div class="toolbar">
+            <div class="controls-left">
+                <div class="field-group">
+                    <label for="jsonIndent">Indent</label>
+                    <select id="jsonIndent">
+                        <option value="2">2 Spaces</option>
+                        <option value="4" selected>4 Spaces</option>
+                    </select>
+                </div>
+            </div>
+            <div class="controls-right">
+                <button onclick="loadSampleFormatter()" class="btn btn-secondary">Sample</button>
+                <button onclick="formatJson(false)" class="btn btn-primary">Format / Beautify</button>
+                <button onclick="formatJson(true)" class="btn btn-dark">Minify</button>
+            </div>
+        </div>
+        <div class="editor-grid">
+            <div class="pane pane-left">
+                <div class="pane-header">
+                    <span>Raw JSON Input</span>
+                    <button onclick="document.getElementById('fmtInput').value=''" class="clear-link">Clear</button>
+                </div>
+                <textarea id="fmtInput" class="code-area" placeholder='{"status":"SUCCESS","code":200,"data":{"user":"Niraj"}}'></textarea>
+            </div>
+            <div class="pane pane-right">
+                <div class="pane-header">
+                    <span>Formatted Output</span>
+                    <button onclick="copyText('fmtOutput', this)" class="btn btn-primary btn-xs">Copy</button>
+                </div>
+                <pre id="fmtOutput">// Formatted JSON will appear here...</pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOOL 2: JSON / XML TO JAVA POJO -->
+    <section id="panel-pojo" class="tool-panel hidden">
+        <h1>JSON / XML to Java POJO & Record Generator</h1>
+        <p class="subtitle">Convert JSON or XML payloads into Spring Boot DTOs, Lombok classes, or Java 17+ Records.</p>
+        <div class="toolbar">
+            <div class="controls-left">
+                <div class="field-group">
+                    <label for="pojoInputType">Input Format</label>
+                    <select id="pojoInputType">
+                        <option value="json">JSON</option>
+                        <option value="xml">XML</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="rootClassName">Root Class</label>
+                    <input type="text" id="rootClassName" value="RootDto" style="width: 130px;">
+                </div>
+                <div class="field-group">
+                    <label for="outputStyle">Java Style</label>
+                    <select id="outputStyle">
+                        <option value="lombok">Lombok (@Data)</option>
+                        <option value="record">Java 17+ Record</option>
+                        <option value="plain">Plain Getters/Setters</option>
+                    </select>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="useAnnotations" checked>
+                    <label for="useAnnotations">Jackson / XML Annotations</label>
+                </div>
+            </div>
+            <div class="controls-right">
+                <button onclick="loadSamplePojo()" class="btn btn-secondary">Sample</button>
+                <button onclick="convertToPojo()" class="btn btn-primary">Generate Java</button>
+            </div>
+        </div>
+        <div class="editor-grid">
+            <div class="pane pane-left">
+                <div class="pane-header">
+                    <span>JSON or XML Payload</span>
+                    <button onclick="document.getElementById('pojoInput').value=''" class="clear-link">Clear</button>
+                </div>
+                <textarea id="pojoInput" class="code-area" placeholder="Paste JSON or XML here..."></textarea>
+            </div>
+            <div class="pane pane-right">
+                <div class="pane-header">
+                    <span>Generated Java Code</span>
+                    <button onclick="copyText('pojoOutput', this)" class="btn btn-primary btn-xs">Copy Java</button>
+                </div>
+                <pre id="pojoOutput">// Your Java classes will appear here...</pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOOL 3: JAVA .CLASS DECOMPILER / INSPECTOR -->
+    <section id="panel-decompiler" class="tool-panel hidden">
+        <h1>Java <code>.class</code> Bytecode Inspector & Decompiler</h1>
+        <p class="subtitle">Upload any compiled Java <code>.class</code> file to inspect its JDK target version, constant pool strings, and method signatures locally.</p>
+        <div class="card">
+            <div class="upload-box">
+                <input type="file" id="classFileInput" accept=".class" onchange="inspectClassFile(event)" class="hidden">
+                <label for="classFileInput" class="btn btn-primary" style="cursor: pointer;">Select .class File</label>
+                <span class="upload-hint">100% client-side inspection — your proprietary bytecode never leaves your machine.</span>
+            </div>
+            <div>
+                <div class="pane-header" style="background: #1e293b; color: #cbd5e1; border-radius: 6px 6px 0 0;">
+                    <span>Decompiled Structure & Bytecode Metadata</span>
+                    <button onclick="copyText('decompileOutput', this)" class="btn btn-primary btn-xs">Copy Output</button>
+                </div>
+                <pre id="decompileOutput" style="background: #0f172a; min-height: 240px; border-radius: 0 0 6px 6px;">// Upload a compiled .class file above to inspect JDK version, class signature, and constant pool symbols...</pre>
+            </div>
+        </div>
+    </section>
+
+    <article class="guide">
+        <h2>All-in-One Browser Utilities for Java & Spring Boot Developers</h2>
+        <p>idev-tech brings together everyday backend utilities—JSON formatting, JSON/XML to Java POJO generation, and Java bytecode inspection—into one fast, privacy-first workspace. All parsing runs locally in JavaScript, ensuring your API payloads and compiled classes are never uploaded to external servers.</p>
+    </article>
+</main>
+
+<footer>
+    <div class="container footer-wrap">
+        <p>&copy; 2026 idev-tech. Built for Java Developers.</p>
+        <div>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

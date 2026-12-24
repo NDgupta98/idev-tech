@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | idev-tech</title>
+    <meta name="description" content="Contact idev-tech (idev.org.uk) for bug reports, tool suggestions, or general inquiries.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="container nav-wrap">
+        <a href="index.html" class="brand">idev-tech<span>.org.uk</span></a>
+        <nav class="nav-links">
+            <a href="index.html">Home / Tools</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container-narrow">
+    <div class="card">
+        <h1>Contact Us</h1>
+        <p class="subtitle">Have a bug report, feature request for a new Java tool, or general question? Reach out anytime.</p>
+
+        <!-- Direct Email Box -->
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px;">
+            <div>
+                <span style="display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748b;">Direct Support Email</span>
+                <span id="supportEmail" style="font-family: 'JetBrains Mono', Consolas, monospace; font-size: 1rem; font-weight: 600; color: #0f172a;">idev@idev.org.uk</span>
+            </div>
+            <button onclick="copyEmail(this)" class="btn btn-dark btn-xs" style="padding: 7px 12px; font-size: 0.85rem;">Copy Email</button>
+        </div>
+
+        <!-- Quick Message Composer (Opens User's Email App) -->
+        <form onsubmit="sendMailto(event)" style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="field-group">
+                <label for="senderName">Your Name</label>
+                <input type="text" id="senderName" required placeholder="John Doe" style="width: 100%;">
+            </div>
+            <div class="field-group">
+                <label for="mailSubject">Subject</label>
+                <select id="mailSubject" style="width: 100%;">
+                    <option value="Tool Feature Request">Tool Feature Request</option>
+                    <option value="Bug Report">Bug Report</option>
+                    <option value="General Inquiry">General Inquiry</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="mailBody">Message</label>
+                <textarea id="mailBody" rows="5" required placeholder="Describe your feedback or issue..." class="form-input" style="width: 100%; resize: vertical;"></textarea>
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary">Open in Email Client</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <div class="container footer-wrap">
+        <p>&copy; 2026 idev-tech (idev.org.uk). All processing runs locally in your browser.</p>
+        <div>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function copyEmail(btn) {
+        const email = document.getElementById('supportEmail').textContent;
+        navigator.clipboard.writeText(email);
+        btn.textContent = "Copied!";
+        setTimeout(() => btn.textContent = "Copy Email", 1500);
+    }
+
+    function sendMailto(e) {
+        e.preventDefault();
+        const to = document.getElementById('supportEmail').textContent;
+        const name = document.getElementById('senderName').value;
+        const subject = encodeURIComponent(`[idev-tech - ${document.getElementById('mailSubject').value}] from ${name}`);
+        const body = encodeURIComponent(document.getElementById('mailBody').value);
+        window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online Image Resizer & Compressor | idev-tech</title>
+    <meta name="description" content="Resize, compress, and convert JPG, PNG, and WebP images locally in your browser with idev-tech. Fast, free, and 100% private.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="container nav-wrap">
+        <a href="index.html" class="brand">idev-tech<span>.org.uk</span></a>
+        <nav class="nav-links">
+            <a href="index.html">Dev Tools (JSON / Java)</a>
+            <a href="image-resizer.html" class="active">Image Resizer</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>Online Image Resizer & Compressor</h1>
+    <p class="subtitle">Resize images by exact pixels or percentage and reduce file size 100% locally in your browser.</p>
+
+    <div class="card">
+        <!-- Upload Box -->
+        <div class="upload-box">
+            <input type="file" id="imgInput" accept="image/png, image/jpeg, image/webp" onchange="loadImage(event)" class="hidden">
+            <label for="imgInput" class="btn btn-primary" style="cursor: pointer;">Choose Image (JPG, PNG, WebP)</label>
+            <span id="origInfo" class="upload-hint">100% client-side — your photos are never uploaded to any server.</span>
+        </div>
+
+        <!-- Controls & Preview (Hidden until image is selected) -->
+        <div id="resizerWorkspace" class="hidden">
+            <div class="toolbar" style="border-radius: 8px; margin-bottom: 20px;">
+                <div class="controls-left">
+                    <div class="field-group">
+                        <label for="imgWidth">Width (px)</label>
+                        <input type="text" id="imgWidth" oninput="syncHeight()" style="width: 100px;">
+                    </div>
+                    <div class="field-group">
+                        <label for="imgHeight">Height (px)</label>
+                        <input type="text" id="imgHeight" oninput="syncWidth()" style="width: 100px;">
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="lockAspect" checked>
+                        <label for="lockAspect">Lock Aspect Ratio</label>
+                    </div>
+                    <div class="field-group">
+                        <label for="imgFormat">Format</label>
+                        <select id="imgFormat" onchange="renderPreview()">
+                            <option value="image/jpeg">JPEG (.jpg)</option>
+                            <option value="image/png">PNG (.png)</option>
+                            <option value="image/webp">WebP (.webp)</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="imgQuality">Compress (<span id="qualVal">85</span>%)</label>
+                        <input type="range" id="imgQuality" min="10" max="100" value="85" oninput="document.getElementById('qualVal').textContent=this.value; renderPreview();">
+                    </div>
+                </div>
+                <div class="controls-right">
+                    <button onclick="renderPreview()" class="btn btn-secondary">Apply</button>
+                    <a id="downloadBtn" class="btn btn-primary" download="resized-image.jpg">Download Image</a>
+                </div>
+            </div>
+
+            <!-- Live Preview & Output Size -->
+            <div style="text-align: center; background: #f1f5f9; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                <p id="newInfo" style="font-weight: 600; color: #0f172a; margin-bottom: 12px;"></p>
+                <img id="previewImg" alt="Resized preview" style="max-width: 100%; max-height: 420px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.12);">
+            </div>
+        </div>
+    </div>
+
+    <article class="guide">
+        <h2>Why Use a Browser-Based Image Resizer?</h2>
+        <p>Whether you are optimizing screenshots for documentation, compressing images for faster web pages, or resizing photos to meet strict portal upload limits, idev-tech processes everything directly via HTML5 Canvas without storing your files online.</p>
+    </article>
+</main>
+
+<footer>
+    <div class="container footer-wrap">
+        <p>&copy; 2026 idev-tech (idev.org.uk). All processing runs locally in your browser.</p>
+        <div>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<canvas id="workCanvas" class="hidden"></canvas>
+
+<script>
+    let originalImage = new Image();
+    let aspectRatio = 1;
+    let baseFileName = "image";
+
+    function loadImage(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        baseFileName = file.name.replace(/\.[^/.]+$/, "");
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            originalImage.onload = function() {
+                aspectRatio = originalImage.width / originalImage.height;
+                document.getElementById('imgWidth').value = originalImage.width;
+                document.getElementById('imgHeight').value = originalImage.height;
+                document.getElementById('origInfo').textContent =
+                    `Original: ${file.name} (${originalImage.width} × ${originalImage.height} px, ${(file.size / 1024).toFixed(1)} KB)`;
+                document.getElementById('resizerWorkspace').classList.remove('hidden');
+                renderPreview();
+            };
+            originalImage.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function syncHeight() {
+        if (!document.getElementById('lockAspect').checked) return;
+        const w = parseInt(document.getElementById('imgWidth').value, 10);
+        if (w > 0) document.getElementById('imgHeight').value = Math.round(w / aspectRatio);
+        renderPreview();
+    }
+
+    function syncWidth() {
+        if (!document.getElementById('lockAspect').checked) return;
+        const h = parseInt(document.getElementById('imgHeight').value, 10);
+        if (h > 0) document.getElementById('imgWidth').value = Math.round(h * aspectRatio);
+        renderPreview();
+    }
+
+    function renderPreview() {
+        const w = parseInt(document.getElementById('imgWidth').value, 10);
+        const h = parseInt(document.getElementById('imgHeight').value, 10);
+        if (!w || !h || w <= 0 || h <= 0) return;
+
+        const format = document.getElementById('imgFormat').value;
+        const quality = parseInt(document.getElementById('imgQuality').value, 10) / 100;
+
+        const canvas = document.getElementById('workCanvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(originalImage, 0, 0, w, h);
+
+        const dataUrl = canvas.toDataURL(format, quality);
+        document.getElementById('previewImg').src = dataUrl;
+
+        const approxBytes = Math.round((dataUrl.length - 'data:image/jpeg;base64,'.length) * 0.75);
+        const ext = format === 'image/png' ? 'png' : format === 'image/webp' ? 'webp' : 'jpg';
+
+        document.getElementById('newInfo').textContent =
+            `Output: ${w} × ${h} px (~${(approxBytes / 1024).toFixed(1)} KB)`;
+
+        const dlBtn = document.getElementById('downloadBtn');
+        dlBtn.href = dataUrl;
+        dlBtn.download = `${baseFileName}-${w}x${h}.${ext}`;
+    }
+</script>
+</body>
+</html>
