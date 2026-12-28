@@ -3,21 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>idev-tech | JSON Formatter, JSON/XML to Java POJO & Java Decompiler</title>
-    <meta name="description" content="Free online developer utilities: JSON Formatter & Validator, JSON and XML to Java POJO / Record generator, and Java .class file inspector.">
+    <title>idev-tech | JSON Formatter, Java POJO Generator &amp; Bytecode Tool</title>
+    <meta name="description" content="Client-side JSON formatter, JSON/XML to Java POJO converter, and .class bytecode inspector at idev.org.uk.">
+    <link rel="canonical" href="https://idev.org.uk" />
     <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "idev-tech Utilities",
+            "url": "https://idev.org.uk",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "All",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+    </script>
 </head>
 <body>
 
 <header>
     <div class="container nav-wrap">
-        <a href="index.html" class="brand">idev-tech<span>.dev</span></a>
+        <a href="index.html" class="brand">idev-tech<span>.org.uk</span></a>
         <nav class="tabs">
             <button onclick="switchTab('formatter')" id="tab-formatter" class="tab-btn active">JSON Formatter</button>
             <button onclick="switchTab('pojo')" id="tab-pojo" class="tab-btn">JSON / XML to Java POJO</button>
             <button onclick="switchTab('decompiler')" id="tab-decompiler" class="tab-btn">Java Decompiler (.class)</button>
-            <a href="image-resizer.html" class="tab-btn" style="text-decoration: none;">Image Resizer ↗</a>
-
+            <a href="cron-generator.html" class="tab-btn" style="text-decoration: none;">Spring Cron &#8599;</a>
+            <a href="jwt-decoder.html" class="tab-btn" style="text-decoration: none;">JWT Decoder &#8599;</a>
+            <a href="image-resizer.html" class="tab-btn" style="text-decoration: none;">Image Resizer &#8599;</a>
         </nav>
     </div>
 </header>
@@ -25,8 +38,8 @@
 <main class="container">
     <!-- TOOL 1: JSON FORMATTER -->
     <section id="panel-formatter" class="tool-panel">
-        <h1>JSON Formatter & Validator</h1>
-        <p class="subtitle">Beautify, minify, and validate JSON strings instantly inside your browser.</p>
+        <h1>JSON Formatter &amp; Validator</h1>
+        <p class="subtitle">Format, minify, and validate JSON payloads locally in your browser.</p>
         <div class="toolbar">
             <div class="controls-left">
                 <div class="field-group">
@@ -49,26 +62,26 @@
                     <span>Raw JSON Input</span>
                     <button onclick="document.getElementById('fmtInput').value=''" class="clear-link">Clear</button>
                 </div>
-                <textarea id="fmtInput" class="code-area" placeholder='{"status":"SUCCESS","code":200,"data":{"user":"Niraj"}}'></textarea>
+                <textarea id="fmtInput" class="code-area" placeholder='{"status":"OK","code":200}'></textarea>
             </div>
             <div class="pane pane-right">
                 <div class="pane-header">
                     <span>Formatted Output</span>
                     <button onclick="copyText('fmtOutput', this)" class="btn btn-primary btn-xs">Copy</button>
                 </div>
-                <pre id="fmtOutput">// Formatted JSON will appear here...</pre>
+                <pre id="fmtOutput">// Formatted JSON output...</pre>
             </div>
         </div>
     </section>
 
     <!-- TOOL 2: JSON / XML TO JAVA POJO -->
     <section id="panel-pojo" class="tool-panel hidden">
-        <h1>JSON / XML to Java POJO & Record Generator</h1>
-        <p class="subtitle">Convert JSON or XML payloads into Spring Boot DTOs, Lombok classes, or Java 17+ Records.</p>
+        <h1>JSON / XML to Java POJO Generator</h1>
+        <p class="subtitle">Generate Lombok DTOs, Java 17+ Records, or plain Java classes from JSON or XML.</p>
         <div class="toolbar">
             <div class="controls-left">
                 <div class="field-group">
-                    <label for="pojoInputType">Input Format</label>
+                    <label for="pojoInputType">Format</label>
                     <select id="pojoInputType">
                         <option value="json">JSON</option>
                         <option value="xml">XML</option>
@@ -79,7 +92,7 @@
                     <input type="text" id="rootClassName" value="RootDto" style="width: 130px;">
                 </div>
                 <div class="field-group">
-                    <label for="outputStyle">Java Style</label>
+                    <label for="outputStyle">Style</label>
                     <select id="outputStyle">
                         <option value="lombok">Lombok (@Data)</option>
                         <option value="record">Java 17+ Record</option>
@@ -88,7 +101,7 @@
                 </div>
                 <div class="checkbox-group">
                     <input type="checkbox" id="useAnnotations" checked>
-                    <label for="useAnnotations">Jackson / XML Annotations</label>
+                    <label for="useAnnotations">Annotations</label>
                 </div>
             </div>
             <div class="controls-right">
@@ -109,35 +122,90 @@
                     <span>Generated Java Code</span>
                     <button onclick="copyText('pojoOutput', this)" class="btn btn-primary btn-xs">Copy Java</button>
                 </div>
-                <pre id="pojoOutput">// Your Java classes will appear here...</pre>
+                <pre id="pojoOutput">// Generated Java code...</pre>
             </div>
         </div>
     </section>
 
-    <!-- TOOL 3: JAVA .CLASS DECOMPILER / INSPECTOR -->
+    <!-- TOOL 3: JAVA .CLASS INSPECTOR -->
     <section id="panel-decompiler" class="tool-panel hidden">
-        <h1>Java <code>.class</code> Bytecode Inspector & Decompiler</h1>
-        <p class="subtitle">Upload any compiled Java <code>.class</code> file to inspect its JDK target version, constant pool strings, and method signatures locally.</p>
+        <h1>Java <code>.class</code> Bytecode Inspector</h1>
+        <p class="subtitle">Inspect compiled Java class versions, imports, and method signatures offline.</p>
         <div class="card">
             <div class="upload-box">
                 <input type="file" id="classFileInput" accept=".class" onchange="inspectClassFile(event)" class="hidden">
                 <label for="classFileInput" class="btn btn-primary" style="cursor: pointer;">Select .class File</label>
-                <span class="upload-hint">100% client-side inspection — your proprietary bytecode never leaves your machine.</span>
+                <span class="upload-hint">Runs locally in your browser with zero file uploads.</span>
             </div>
             <div>
                 <div class="pane-header" style="background: #1e293b; color: #cbd5e1; border-radius: 6px 6px 0 0;">
-                    <span>Decompiled Structure & Bytecode Metadata</span>
-                    <button onclick="copyText('decompileOutput', this)" class="btn btn-primary btn-xs">Copy Output</button>
+                    <span>Bytecode Metadata</span>
+                    <button onclick="copyText('decompileOutput', this)" class="btn btn-primary btn-xs">Copy</button>
                 </div>
-                <pre id="decompileOutput" style="background: #0f172a; min-height: 240px; border-radius: 0 0 6px 6px;">// Upload a compiled .class file above to inspect JDK version, class signature, and constant pool symbols...</pre>
+                <pre id="decompileOutput" style="background: #0f172a; min-height: 220px; border-radius: 0 0 6px 6px;">// Upload a .class file above...</pre>
             </div>
         </div>
     </section>
 
-    <article class="guide">
-        <h2>All-in-One Browser Utilities for Java & Spring Boot Developers</h2>
-        <p>idev-tech brings together everyday backend utilities—JSON formatting, JSON/XML to Java POJO generation, and Java bytecode inspection—into one fast, privacy-first workspace. All parsing runs locally in JavaScript, ensuring your API payloads and compiled classes are never uploaded to external servers.</p>
+    <!-- STANDALONE TOOL CARDS -->
+    <section style="margin-top: 32px;">
+        <h2 style="font-size: 1.2rem; color: #0f172a; margin-bottom: 12px;">More Free Browser Tools</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+            <div class="card" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <h3 style="font-size: 1.05rem; color: #0f172a; margin-bottom: 6px;">Spring Cron Generator</h3>
+                    <p style="font-size: 0.88rem; color: #475569; margin-bottom: 14px;">Build and validate 6-field Spring <code>@Scheduled</code> and 5-field Linux cron expressions.</p>
+                </div>
+                <a href="cron-generator.html" class="btn btn-primary" style="text-align: center;">Open Cron Generator</a>
+            </div>
+            <div class="card" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <h3 style="font-size: 1.05rem; color: #0f172a; margin-bottom: 6px;">JWT Decoder &amp; Inspector</h3>
+                    <p style="font-size: 0.88rem; color: #475569; margin-bottom: 14px;">Inspect JWT headers, payload claims, and expiration times locally in your browser.</p>
+                </div>
+                <a href="jwt-decoder.html" class="btn btn-primary" style="text-align: center;">Open JWT Decoder</a>
+            </div>
+            <div class="card" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <h3 style="font-size: 1.05rem; color: #0f172a; margin-bottom: 6px;">Free Image Resizer</h3>
+                    <p style="font-size: 0.88rem; color: #475569; margin-bottom: 14px;">Resize images by pixels, compress file size, and convert JPG, PNG, and WebP formats.</p>
+                </div>
+                <a href="image-resizer.html" class="btn btn-primary" style="text-align: center;">Open Image Resizer</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GUIDE & FAQ -->
+
+        <article class="guide">
+        <h2>Free Online JSON Formatter, JSON/XML to Java POJO &amp; Bytecode Tools</h2>
+        <p style="margin-bottom: 12px;">
+            <strong>idev-tech</strong> provides fast, privacy-first browser utilities built specifically for Java and Spring Boot developers. Unlike traditional online converters that send your API payloads to remote servers, every tool on <strong>idev.org.uk</strong> runs 100% locally in your browser's JavaScript engine.
+        </p>
+
+        <h3 style="font-size: 1.05rem; color: #0f172a; margin: 16px 0 6px;">1. JSON Formatter &amp; Syntax Validator</h3>
+        <p style="margin-bottom: 12px;">
+            Paste minified or unformatted REST API responses to beautify them with 2-space or 4-space indentation, validate syntax errors instantly, or minify JSON payloads before embedding them in configuration files and curl commands.
+        </p>
+
+        <h3 style="font-size: 1.05rem; color: #0f172a; margin: 16px 0 6px;">2. JSON &amp; XML to Java POJO / Record Generator</h3>
+        <p style="margin-bottom: 12px;">
+            Quickly generate strongly typed Java DTOs from nested JSON or XML payloads without writing boilerplate by hand. Switch between <strong>Lombok (<code>@Data</code>)</strong> classes, immutable <strong>Java 17+ Records</strong>, or standard <strong>Plain Getters and Setters</strong>, with optional Jackson (<code>@JsonProperty</code> / <code>@JacksonXmlProperty</code>) annotations ready for Spring Boot microservices.
+        </p>
+
+        <h3 style="font-size: 1.05rem; color: #0f172a; margin: 16px 0 6px;">3. Java <code>.class</code> Bytecode Inspector</h3>
+        <p style="margin-bottom: 12px;">
+            Inspect compiled Java <code>.class</code> files offline to verify the target JDK bytecode version (Java 8, 11, 17, 21), referenced packages, method descriptors, and constant pool identifiers without uploading proprietary JAR contents online.
+        </p>
+
+        <h3 style="font-size: 1.05rem; color: #0f172a; margin: 16px 0 6px;">Frequently Asked Questions</h3>
+        <p><strong>Is my JSON, XML, or .class file uploaded to any server?</strong><br>
+            No. All parsing, code generation, and bytecode inspection execute locally inside your browser. Your data never leaves your device.</p>
+
+        <p><strong>Can I use the generated Java POJOs in commercial Spring Boot projects?</strong><br>
+            Yes. All generated Java classes and records are completely free for personal and commercial use.</p>
     </article>
+
 </main>
 
 <footer>

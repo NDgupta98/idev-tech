@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Spring Boot Cron Expression Generator &amp; Explainer | idev-tech</title>
+    <meta name="description" content="Generate and validate 6-field Spring @Scheduled cron expressions and 5-field Linux crontab schedules online. 100% browser-based developer tool at idev.org.uk.">
+    <link rel="canonical" href="https://idev.org.uk" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="container nav-wrap">
+        <a href="index.html" class="brand">idev-tech<span>.org.uk</span></a>
+        <nav class="nav-links">
+            <a href="index.html">JSON &amp; Java POJO</a>
+            <a href="cron-generator.html" class="active">Spring Cron Generator</a>
+            <a href="jwt-decoder.html">JWT Decoder</a>
+            <a href="image-resizer.html">Image Resizer</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>Spring Cron Expression Generator &amp; Explainer</h1>
+    <p class="subtitle">Build, validate, and translate 6-field Spring <code>@Scheduled</code> and 5-field Unix cron expressions locally in your browser.</p>
+
+    <div class="toolbar">
+        <div class="controls-left">
+            <div class="field-group">
+                <label for="cronFormat">Cron Format</label>
+                <select id="cronFormat" onchange="toggleFormat()">
+                    <option value="spring" selected>Spring Boot (6 Fields: Sec Min Hour Day Month Week)</option>
+                    <option value="unix">Linux / Unix Crontab (5 Fields: Min Hour Day Month Week)</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="presetSelect">Common Presets</label>
+                <select id="presetSelect" onchange="applyPreset()">
+                    <option value="">-- Choose a Preset --</option>
+                    <option value="0 * * * * *">Every Minute</option>
+                    <option value="0 */5 * * * *">Every 5 Minutes</option>
+                    <option value="0 */15 * * * *">Every 15 Minutes</option>
+                    <option value="0 0 * * * *">Every Hour (Top of Hour)</option>
+                    <option value="0 0 0 * * *">Daily at Midnight (00:00:00)</option>
+                    <option value="0 30 9 * * MON-FRI">Weekdays at 9:30 AM</option>
+                    <option value="0 0 1 1 * *">First Day of Every Month</option>
+                </select>
+            </div>
+        </div>
+        <div class="controls-right">
+            <button onclick="copyCron(this)" class="btn btn-primary">Copy Cron</button>
+        </div>
+    </div>
+
+    <div class="card" style="border-top-left-radius: 0; border-top-right-radius: 0; border-top: none;">
+        <div style="background: #0f172a; color: #34d399; padding: 18px; border-radius: 8px; text-align: center; margin-bottom: 20px;">
+            <span style="display: block; font-size: 0.72rem; text-transform: uppercase; color: #94a3b8; letter-spacing: 1px; margin-bottom: 6px;">Generated Expression</span>
+            <div id="cronOutput" style="font-family: 'JetBrains Mono', Consolas, monospace; font-size: 1.65rem; font-weight: 700; letter-spacing: 2px;">0 0 * * * *</div>
+            <p id="humanReadable" style="color: #e2e8f0; font-size: 0.95rem; margin-top: 8px; margin-bottom: 0;">At 00:00:00</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px;">
+            <div class="field-group" id="secGroup">
+                <label for="fSec">Seconds (0-59)</label>
+                <input type="text" id="fSec" value="0" oninput="updateFromFields()" style="width: 100%; font-family: monospace;">
+            </div>
+            <div class="field-group">
+                <label for="fMin">Minutes (0-59)</label>
+                <input type="text" id="fMin" value="0" oninput="updateFromFields()" style="width: 100%; font-family: monospace;">
+            </div>
+            <div class="field-group">
+                <label for="fHour">Hours (0-23)</label>
+                <input type="text" id="fHour" value="*" oninput="updateFromFields()" style="width: 100%; font-family: monospace;">
+            </div>
+            <div class="field-group">
+                <label for="fDom">Day of Month (1-31)</label>
+                <input type="text" id="fDom" value="*" oninput="updateFromFields()" style="width: 100%; font-family: monospace;">
+            </div>
+            <div class="field-group">
+                <label for="fMonth">Month (1-12)</label>
+                <input type="text" id="fMonth" value="*" oninput="updateFromFields()" style="width: 100%; font-family: monospace;">
+            </div>
+            <div class="field-group">
+                <label for="fDow">Day of Week (0-7 / MON-SUN)</label>
+                <input type="text" id="fDow" value="*" oninput="updateFromFields()" style="width: 100%; font-family: monospace;">
+            </div>
+        </div>
+
+        <div class="pane pane-right" style="border-radius: 6px; overflow: hidden; min-height: auto;">
+            <div class="pane-header">
+                <span id="snippetHeader">Spring Boot @Scheduled Snippet</span>
+                <button onclick="copySnippet(this)" class="btn btn-primary btn-xs">Copy Snippet</button>
+            </div>
+            <pre id="javaSnippet" style="padding: 14px;">@Scheduled(cron = "0 0 * * * *", zone = "Asia/Kolkata")
+public void executeScheduledTask() {
+    // Your scheduled job logic here
+}</pre>
+        </div>
+    </div>
+
+    <article class="guide">
+        <h2>Spring Boot 6-Field Cron vs. Linux 5-Field Crontab Syntax</h2>
+        <p style="margin-bottom: 12px;">
+            Unlike traditional Linux cron jobs that use <strong>5 fields</strong> (starting with minutes), Spring Framework's <code>@Scheduled</code> annotation uses <strong>6 fields</strong> by adding a <strong>Seconds</strong> field at the beginning:
+        </p>
+        <ul style="padding-left: 20px; color: #475569; font-size: 0.92rem; margin-bottom: 14px;">
+            <li><strong>Spring Format:</strong> <code>second minute hour day-of-month month day-of-week</code> (e.g., <code>0 0 10 * * MON-FRI</code> runs at 10:00:00 AM Monday through Friday).</li>
+            <li><strong>Unix / Linux Format:</strong> <code>minute hour day-of-month month day-of-week</code> (e.g., <code>0 10 * * 1-5</code>).</li>
+            <li><strong>Special Characters:</strong> Use <code>*</code> for every value, <code>*/n</code> for intervals (such as <code>*/10</code> for every 10 minutes), <code>,</code> for lists, and <code>-</code> for ranges.</li>
+        </ul>
+    </article>
+</main>
+
+<footer>
+    <div class="container footer-wrap">
+        <p>&copy; 2026 idev-tech (idev.org.uk). All processing runs locally in your browser.</p>
+        <div>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<script src="cron.js"></script>
+</body>
+</html>

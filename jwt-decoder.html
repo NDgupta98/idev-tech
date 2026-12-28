@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free JWT Decoder &amp; Token Inspector Online (Client-Side) | idev-tech</title>
+    <meta name="description" content="Decode, inspect, and check expiration timestamps of JSON Web Tokens (JWT) 100% locally in your browser at idev.org.uk. Zero server uploads.">
+    <link rel="canonical" href="https://idev.org.uk" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="container nav-wrap">
+        <a href="index.html" class="brand">idev-tech<span>.org.uk</span></a>
+        <nav class="nav-links">
+            <a href="index.html">JSON &amp; Java POJO</a>
+            <a href="cron-generator.html">Spring Cron</a>
+            <a href="jwt-decoder.html" class="active">JWT Decoder</a>
+            <a href="image-resizer.html">Image Resizer</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>Free Online JWT Decoder &amp; Inspector</h1>
+    <p class="subtitle">Decode JSON Web Token headers, payload claims, and expiration timestamps <strong>100% locally in your browser</strong>—your tokens are never sent to any server.</p>
+
+    <!-- Controls Toolbar -->
+    <div class="toolbar">
+        <div class="controls-left">
+            <span style="font-size: 0.85rem; font-weight: 600; color: #059669;">&#128274; Client-Side Privacy Mode Active</span>
+        </div>
+        <div class="controls-right">
+            <button onclick="loadSampleJwt()" class="btn btn-secondary">Load Sample JWT</button>
+            <button onclick="decodeJwt()" class="btn btn-primary">Decode Token</button>
+        </div>
+    </div>
+
+    <!-- Two-Column Workspace -->
+    <div class="editor-grid">
+        <!-- Left: Encoded JWT Input -->
+        <div class="pane pane-left">
+            <div class="pane-header">
+                <span>Encoded JWT Token (Bearer)</span>
+                <button onclick="document.getElementById('jwtInput').value=''; decodeJwt();" class="clear-link">Clear</button>
+            </div>
+            <textarea id="jwtInput" class="code-area" oninput="decodeJwt()" placeholder="Paste your eyJhbGciOi... JWT token here..." style="word-break: break-all;"></textarea>
+        </div>
+
+        <!-- Right: Decoded Header & Payload -->
+        <div class="pane pane-right">
+            <div class="pane-header">
+                <span>Header (Algorithm &amp; Token Type)</span>
+                <button onclick="copyText('jwtHeader', this)" class="btn btn-primary btn-xs">Copy Header</button>
+            </div>
+            <pre id="jwtHeader" style="flex: 0 0 auto; border-bottom: 1px solid #1e293b;">// Decoded JWT Header...</pre>
+
+            <div class="pane-header">
+                <span>Payload (Claims &amp; Data)</span>
+                <button onclick="copyText('jwtPayload', this)" class="btn btn-primary btn-xs">Copy Payload</button>
+            </div>
+            <pre id="jwtPayload">// Decoded JWT Payload...</pre>
+        </div>
+    </div>
+
+    <!-- Expiration Status Banner & Key Claims Summary -->
+    <div id="tokenStatus" class="hidden" style="margin-top: 16px; padding: 14px 18px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 0.92rem;"></div>
+
+    <div id="claimsSummary" class="card hidden" style="margin-top: 16px; padding: 18px;">
+        <h2 style="margin-top: 0; font-size: 1.05rem;">Standard Claims Summary</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 0.88rem; color: #334155;">
+            <div><strong>Algorithm:</strong> <span id="claimAlg">—</span></div>
+            <div><strong>Issuer (<code>iss</code>):</strong> <span id="claimIss">—</span></div>
+            <div><strong>Subject (<code>sub</code>):</strong> <span id="claimSub">—</span></div>
+            <div><strong>Issued At (<code>iat</code>):</strong> <span id="claimIat">—</span></div>
+            <div><strong>Expires At (<code>exp</code>):</strong> <span id="claimExp">—</span></div>
+        </div>
+    </div>
+
+    <!-- SEO & AdSense Guide Content -->
+    <article class="guide">
+        <h2>How JSON Web Tokens (JWT) Work in Spring Security &amp; OAuth2</h2>
+        <p style="margin-bottom: 12px;">
+            A <strong>JSON Web Token (JWT)</strong> is a compact, URL-safe token format used for stateless authentication in Spring Boot, OAuth2, and OpenID Connect APIs. Every JWT consists of three Base64URL-encoded sections separated by dots (<code>.</code>):
+        </p>
+        <ul style="padding-left: 20px; color: #475569; font-size: 0.92rem; margin-bottom: 14px;">
+            <li><strong>Header:</strong> Specifies the signing algorithm (such as <code>HS256</code> or <code>RS256</code>) and token type (<code>JWT</code>).</li>
+            <li><strong>Payload:</strong> Contains standard claims like <code>sub</code> (subject/user ID), <code>iss</code> (issuer), <code>iat</code> (issued at), and <code>exp</code> (expiration Unix timestamp), along with custom roles or scopes.</li>
+            <li><strong>Signature:</strong> Cryptographically verifies that the token has not been tampered with.</li>
+        </ul>
+
+        <h3 style="font-size: 1.05rem; color: #0f172a; margin: 16px 0 6px;">Is It Safe to Decode Production JWTs Here?</h3>
+        <p>
+            Yes. Because JWT headers and payloads are Base64URL-encoded rather than encrypted, <strong>idev-tech</strong> decodes them directly inside your browser using JavaScript's native <code>atob()</code> and <code>TextDecoder</code> APIs. Your tokens never leave your computer.
+        </p>
+    </article>
+</main>
+
+<footer>
+    <div class="container footer-wrap">
+        <p>&copy; 2026 idev-tech (idev.org.uk). All processing runs locally in your browser.</p>
+        <div>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<script src="jwt.js"></script>
+</body>
+</html>
