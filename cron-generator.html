@@ -4,10 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Free Spring Boot Cron Expression Generator &amp; Explainer | idev-tech</title>
-    <meta name="description" content="Generate and validate 6-field Spring @Scheduled cron expressions and 5-field Linux crontab schedules online. 100% browser-based developer tool at idev.org.uk.">
-    <link rel="canonical" href="https://idev.org.uk" />
+    <meta name="description" content="Build, validate, and translate 6-field Spring @Scheduled cron expressions and 5-field Linux crontab schedules online. 100% browser-based developer tool at idev.org.uk.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://idev.org.uk/cron-generator.html" />
     <link rel="stylesheet" href="style.css">
+
+    <!-- Open Graph / Social Sharing Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free Spring Cron Expression Generator &amp; Explainer | idev-tech">
+    <meta property="og:description" content="Generate and validate 6-field Spring @Scheduled and 5-field Linux cron expressions locally in your browser.">
+    <meta property="og:url" content="https://idev.org.uk">
+
+    <!-- Dual Schema.org Structured Data (WebApplication + FAQPage) -->
+    <script type="application/ld+json">
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "WebApplication",
+                "name": "Spring Cron Expression Generator & Explainer",
+                "url": "https://idev.org.uk",
+                "applicationCategory": "DeveloperApplication",
+                "operatingSystem": "All",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                },
+                "description": "Free online 6-field Spring @Scheduled cron expression builder, validator, and human-readable explainer."
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "What is the difference between Spring cron and Linux crontab syntax?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Linux crontab uses 5 fields (minute, hour, day-of-month, month, day-of-week), whereas Spring Framework's @Scheduled annotation uses 6 fields by adding a Seconds field at the start."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How do I set a timezone in Spring @Scheduled?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Add the zone attribute inside your annotation, such as @Scheduled(cron = \"0 0 0 * * *\", zone = \"UTC\") or zone = \"Asia/Kolkata\"."
+                        }
+                    }
+                ]
+            }
+        ]
+    </script>
 </head>
+
 <body>
 
 <header>

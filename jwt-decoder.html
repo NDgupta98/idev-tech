@@ -4,24 +4,75 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Free JWT Decoder &amp; Token Inspector Online (Client-Side) | idev-tech</title>
-    <meta name="description" content="Decode, inspect, and check expiration timestamps of JSON Web Tokens (JWT) 100% locally in your browser at idev.org.uk. Zero server uploads.">
-    <link rel="canonical" href="https://idev.org.uk" />
+    <meta name="description" content="Decode, inspect, and verify expiration timestamps of JSON Web Tokens (JWT) 100% locally in your browser at idev.org.uk. Private, instant, and zero server uploads.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://idev.org.uk/jwt-decoder.html" />
     <link rel="stylesheet" href="style.css">
+
+    <!-- Open Graph / Social Sharing Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free Client-Side JWT Decoder &amp; Token Inspector | idev-tech">
+    <meta property="og:description" content="Inspect JWT headers, payload claims, and expiration times 100% locally in your browser with zero server uploads.">
+    <meta property="og:url" content="https://idev.org.uk">
+
+    <!-- Dual Schema.org Structured Data (WebApplication + FAQPage) -->
+    <script type="application/ld+json">
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "WebApplication",
+                "name": "Free Online JWT Decoder & Token Inspector",
+                "url": "https://idev.org.uk",
+                "applicationCategory": "DeveloperApplication",
+                "operatingSystem": "All",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                },
+                "description": "Client-side JSON Web Token (JWT) decoder and claims inspector for Spring Security and OAuth2 tokens."
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Is it safe to decode production JWTs on idev-tech?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. Because JWT headers and payloads are Base64URL-encoded rather than encrypted, idev-tech decodes them locally inside your browser using JavaScript without sending your tokens to any server."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How do I check if a JWT token is expired?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Paste your Bearer token into the input box. The tool automatically reads the exp (expiration) Unix timestamp claim and displays whether the token is currently valid or expired in both UTC and your local timezone."
+                        }
+                    }
+                ]
+            }
+        ]
+    </script>
 </head>
+
 <body>
 
-<header>
+<header role="banner">
     <div class="container nav-wrap">
-        <a href="index.html" class="brand">idev-tech<span>.org.uk</span></a>
-        <nav class="nav-links">
-            <a href="index.html">JSON &amp; Java POJO</a>
-            <a href="cron-generator.html">Spring Cron</a>
-            <a href="jwt-decoder.html" class="active">JWT Decoder</a>
-            <a href="image-resizer.html">Image Resizer</a>
-            <a href="contact.html">Contact</a>
+        <a href="/" class="brand" aria-label="idev-tech Home">idev-tech<span>.org.uk</span></a>
+        <nav class="nav-links" aria-label="Primary Tool Navigation">
+            <a href="/" title="Free Online JSON Formatter and JSON/XML to Java POJO Generator">JSON &amp; Java POJO</a>
+            <a href="/cron-generator.html" title="Free Spring Boot 6-Field Cron Expression Generator">Spring Cron Generator</a>
+            <a href="/jwt-decoder.html" class="active" aria-current="page" title="Free Client-Side JWT Decoder and Token Inspector">JWT Decoder</a>
+            <a href="/image-resizer.html" title="Free Online Image Resizer, Compressor and Converter">Image Resizer</a>
+            <a href="/contact.html" title="Contact idev-tech Support">Contact</a>
         </nav>
     </div>
 </header>
+
 
 <main class="container">
     <h1>Free Online JWT Decoder &amp; Inspector</h1>
