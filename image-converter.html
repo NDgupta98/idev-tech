@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free WebP to JPG, PNG to JPG &amp; JPG to PNG Converter Online | idev-tech</title>
+    <meta name="description" content="Convert WebP to JPG, PNG to JPG, and JPG to PNG 100% locally in your browser at idev.org.uk. Fast, lossless, and private with zero server uploads.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://idev.org.uk/image-converter.html" />
+    <link rel="stylesheet" href="style.css">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free WebP to JPG, PNG to JPG &amp; JPG to PNG Converter | idev-tech">
+    <meta property="og:description" content="Convert images between WebP, PNG, and JPEG formats locally in your browser with automatic white background fill.">
+    <meta property="og:url" content="https://idev.org.uk/image-converter.html">
+
+    <script type="application/ld+json">
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "WebApplication",
+                "name": "Free Online Image Format Converter (WebP, PNG, JPG)",
+                "url": "https://idev.org.uk",
+                "applicationCategory": "MultimediaApplication",
+                "operatingSystem": "All",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Client-side WebP to JPG, PNG to JPG, and JPG to WebP format converter."
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "How do I convert a WebP image to JPG without uploading it?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Select your .webp file in the idev-tech Image Converter, choose JPEG (.jpg) as the target format, and click Download Converted File. Conversion runs locally in your browser."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What happens to transparent backgrounds when converting PNG to JPG?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Because JPEG does not support transparency, idev-tech automatically fills transparent PNG areas with a clean solid white background instead of turning them black."
+                        }
+                    }
+                ]
+            }
+        ]
+    </script>
+</head>
+
+<body>
+
+<header role="banner">
+    <div class="container nav-wrap">
+        <a href="/" class="brand">idev-tech<span>.org.uk</span></a>
+        <nav class="nav-links" aria-label="Image Tools Navigation">
+            <a href="/">Dev Tools</a>
+            <a href="/image-resizer.html">Image Resizer</a>
+            <a href="/compress-image-kb.html">Compress to 20KB/50KB</a>
+            <a href="/passport-photo-maker.html">Passport Photo Maker</a>
+            <a href="/image-converter.html" class="active">JPG/PNG/WebP Converter</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>Free JPG, PNG &amp; WebP Image Format Converter</h1>
+    <p class="subtitle">Convert WebP to JPG, PNG to JPG, or JPG to WebP instantly in your browser with zero file uploads.</p>
+
+    <div class="card">
+        <div class="upload-box">
+            <input type="file" id="convFileInput" accept="image/jpeg, image/png, image/webp, image/bmp" onchange="initImageUpload(event, convertImageFormat)" class="hidden">
+            <label for="convFileInput" class="btn btn-primary" style="cursor: pointer;">Choose Image (WebP, PNG, JPG)</label>
+            <span id="origInfo" class="upload-hint">Transparent PNGs automatically receive a clean white background when converted to JPG.</span>
+        </div>
+
+        <div id="toolWorkspace" class="hidden">
+            <div class="toolbar" style="border-radius: 8px; margin-bottom: 20px;">
+                <div class="controls-left">
+                    <div class="field-group">
+                        <label for="targetFormat">Convert To</label>
+                        <select id="targetFormat" onchange="convertImageFormat()">
+                            <option value="image/jpeg" selected>JPEG (.jpg) — Universal Portal Format</option>
+                            <option value="image/png">PNG (.png) — Lossless Quality</option>
+                            <option value="image/webp">WebP (.webp) — Fast Web Optimization</option>
+                        </select>
+                    </div>
+                    <div class="field-group" id="qualityGroup">
+                        <label for="convQuality">Quality (<span id="qualVal">92</span>%)</label>
+                        <input type="range" id="convQuality" min="10" max="100" value="92" oninput="document.getElementById('qualVal').textContent=this.value; convertImageFormat();">
+                    </div>
+                </div>
+                <div class="controls-right">
+                    <a id="downloadBtn" class="btn btn-primary" download="converted.jpg">Download Converted File</a>
+                </div>
+            </div>
+
+            <div style="text-align: center; background: #f1f5f9; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                <p id="resultStats" style="font-weight: 600; color: #0f172a; margin-bottom: 12px;"></p>
+                <img id="previewImg" alt="Converted preview" style="max-width: 100%; max-height: 380px; border-radius: 6px;">
+            </div>
+        </div>
+    </div>
+
+    <article class="guide">
+        <h2>Convert WebP to JPG &amp; PNG to JPG Safely Offline</h2>
+        <p>
+            Many government portals, job boards, and older software tools reject modern <code>.webp</code> images downloaded from the web. Use <strong>idev-tech</strong> to convert WebP to JPG or PNG to JPG directly inside your browser without uploading files to third-party servers.
+        </p>
+
+        <h3 style="font-size: 1.05rem; color: #0f172a; margin: 16px 0 8px;">Frequently Asked Questions</h3>
+        <p><strong>How do I convert a WebP image to JPG without uploading it?</strong><br>
+            Choose your <code>.webp</code> file above, keep <strong>JPEG (.jpg)</strong> selected, and click <strong>Download Converted File</strong>. Everything happens locally in your browser.</p>
+
+        <p><strong>What happens to transparent backgrounds when converting PNG to JPG?</strong><br>
+            Because JPG does not support transparency, the converter automatically fills transparent areas with a solid white background so your graphics look clean.</p>
+
+    </article>
+</main>
+
+<footer>
+    <div class="container footer-wrap">
+        <p>&copy; 2026 idev-tech (idev.org.uk). All processing runs locally in your browser.</p>
+        <div>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<canvas id="workCanvas" class="hidden"></canvas>
+<script src="image-studio.js"></script>
+</body>
+</html>
