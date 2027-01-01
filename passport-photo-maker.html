@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Passport Size Photo Maker Online (35x45mm, PAN Card, 4x6 Print Sheet) | idev-tech</title>
+    <meta name="description" content="Create Indian Passport (35x45mm), PAN card (25x35mm), exam signature, and US Visa (2x2 inch) photos online free. Download a single photo or 4x6 printable sheet locally.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://idev.org.uk/passport-photo-maker.html" />
+    <link rel="stylesheet" href="style.css">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free Passport Size Photo Maker &amp; 4x6 Print Sheet Generator | idev-tech">
+    <meta property="og:description" content="Auto-crop portraits to Indian Passport (35x45mm), PAN Card, or US Visa sizes and generate an 8-copy 4x6 printable sheet locally.">
+    <meta property="og:url" content="https://idev.org.uk/passport-photo-maker.html">
+
+    <script type="application/ld+json">
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "WebApplication",
+                "name": "Free Online Passport Size Photo Maker",
+                "url": "https://idev.org.uk",
+                "applicationCategory": "MultimediaApplication",
+                "operatingSystem": "All",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Browser-based passport photo cropper and 4x6 printable sheet maker for Indian Passport, PAN card, and Visa applications."
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "What is the exact pixel size for an Indian Passport photo at 300 DPI?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "An Indian Passport and Schengen Visa photo measures 35 mm by 45 mm, which equals 413 x 531 pixels at 300 DPI print resolution."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How can I print multiple passport photos on a 4x6 sheet?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Upload your portrait, choose your document preset, and click Download 4x6 Print Sheet (8 Copies). It generates a 1800 x 1200 pixel 300 DPI sheet ready for any photo lab or home printer."
+                        }
+                    }
+                ]
+            }
+        ]
+    </script>
+</head>
+
+<body>
+
+<header role="banner">
+    <div class="container nav-wrap">
+        <a href="/" class="brand">idev-tech<span>.org.uk</span></a>
+        <nav class="nav-links" aria-label="Image Tools Navigation">
+            <a href="/">Dev Tools</a>
+            <a href="/image-resizer.html">Image Resizer</a>
+            <a href="/compress-image-kb.html">Compress to 20KB/50KB</a>
+            <a href="/passport-photo-maker.html" class="active">Passport Photo Maker</a>
+            <a href="/image-converter.html">JPG/PNG/WebP Converter</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>Free Passport Size Photo Maker &amp; Cropper</h1>
+    <p class="subtitle">Auto-crop portraits to Indian Passport, PAN Card, Exam Signature, or US Visa sizes and generate a printable 4×6 sheet locally.</p>
+
+    <div class="card">
+        <div class="upload-box">
+            <input type="file" id="passFileInput" accept="image/jpeg, image/png, image/webp" onchange="initImageUpload(event, renderPassportPhoto)" class="hidden">
+            <label for="passFileInput" class="btn btn-primary" style="cursor: pointer;">Upload Portrait Photo</label>
+            <span id="origInfo" class="upload-hint">Smart center-crop prevents face stretching — 100% browser-based privacy.</span>
+        </div>
+
+        <div id="toolWorkspace" class="hidden">
+            <div class="toolbar" style="border-radius: 8px; margin-bottom: 20px;">
+                <div class="controls-left">
+                    <div class="field-group">
+                        <label for="presetSelect">Document Preset (300 DPI)</label>
+                        <select id="presetSelect" onchange="applyPassportPreset()">
+                            <option value="413x531" selected>Indian Passport / Visa (35×45 mm)</option>
+                            <option value="295x413">PAN Card Photo (25×35 mm)</option>
+                            <option value="600x600">US Visa / OCI Photo (2×2 inch)</option>
+                            <option value="140x60">Exam Signature (140×60 px)</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="passW">Width (px)</label>
+                        <input type="text" id="passW" value="413" oninput="renderPassportPhoto()" style="width: 85px;">
+                    </div>
+                    <div class="field-group">
+                        <label for="passH">Height (px)</label>
+                        <input type="text" id="passH" value="531" oninput="renderPassportPhoto()" style="width: 85px;">
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="addBorder" checked onchange="renderPassportPhoto()">
+                        <label for="addBorder">Cutting Border</label>
+                    </div>
+                </div>
+                <div class="controls-right">
+                    <a id="downloadSingleBtn" class="btn btn-primary" download="passport-photo.jpg">Download Single Photo</a>
+                    <a id="downloadSheetBtn" class="btn btn-dark" download="4x6-print-sheet.jpg">Download 4×6 Print Sheet (8 Copies)</a>
+                </div>
+            </div>
+
+            <div style="text-align: center; background: #f1f5f9; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                <p id="resultStats" style="font-weight: 600; color: #0f172a; margin-bottom: 12px;"></p>
+                <img id="previewImg" alt="Passport photo preview" style="max-width: 100%; max-height: 360px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.12);">
+            </div>
+        </div>
+    </div>
+
+    <article class="guide">
+        <h2>Standard Passport &amp; Exam Photo Dimensions (300 DPI)</h2>
+        <ul style="padding-left: 20px; color: #475569; font-size: 0.92rem; line-height: 1.7;">
+            <li><strong>Indian Passport &amp; Schengen Visa (35×45 mm):</strong> 413 × 531 pixels at 300 DPI.</li>
+            <li><strong>NSDL / UTI PAN Card Photo (25×35 mm):</strong> 295 × 413 pixels at 300 DPI.</li>
+            <li><strong>US Visa &amp; OCI Card (2×2 inches):</strong> 600 × 600 pixels at 300 DPI.</li>
+            <li><strong>4×6 Inch Printable Sheet:</strong> Arranges 8 passport photos on a 1800 × 1200 px canvas ready to print at any photo studio or home printer.</li>
+        </ul>
+
+        <h3 style="font-size: 1.05rem; color: #0f172a; margin: 16px 0 8px;">Frequently Asked Questions</h3>
+        <p><strong>What is the exact pixel size for an Indian Passport photo at 300 DPI?</strong><br>
+            An Indian Passport and Schengen Visa photo measures <strong>35 mm × 45 mm</strong>, which equals <strong>413 × 531 pixels</strong> at 300 DPI.</p>
+
+        <p><strong>How can I print multiple passport photos on a 4×6 sheet?</strong><br>
+            Upload your portrait, select your document preset, and click <strong>Download 4×6 Print Sheet (8 Copies)</strong> to get a ready-to-print 1800 × 1200 px photo sheet.</p>
+
+    </article>
+</main>
+
+<footer>
+    <div class="container footer-wrap">
+        <p>&copy; 2026 idev-tech (idev.org.uk). All processing runs locally in your browser.</p>
+        <div>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<canvas id="workCanvas" class="hidden"></canvas>
+<canvas id="sheetCanvas" class="hidden"></canvas>
+<script src="image-studio.js"></script>
+</body>
+</html>

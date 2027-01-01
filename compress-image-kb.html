@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compress Image to 20KB, 50KB, 100KB Online Free (No Upload) | idev-tech</title>
+    <meta name="description" content="Free online image compressor to reduce JPG and PNG photo size to exact 20KB, 50KB, or 100KB for SSC, UPSC, PAN card, and government exam portals. 100% browser-based privacy.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://idev.org.uk/compress-image-kb.html" />
+    <link rel="stylesheet" href="style.css">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Compress Image to 20KB, 50KB &amp; 100KB Online Free | idev-tech">
+    <meta property="og:description" content="Automatically shrink photos and signatures to exact 20KB, 50KB, or 100KB limits locally in your browser with zero uploads.">
+    <meta property="og:url" content="https://idev.org.uk/compress-image-kb.html">
+
+    <script type="application/ld+json">
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "WebApplication",
+                "name": "Target KB Image Compressor (20KB, 50KB, 100KB)",
+                "url": "https://idev.org.uk",
+                "applicationCategory": "MultimediaApplication",
+                "operatingSystem": "All",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Free client-side tool to compress images to exact target sizes like 20KB, 50KB, and 100KB."
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "How do I compress an image to 20KB or 50KB online without losing clarity?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Upload your photo, click the 20 KB or 50 KB preset button (or enter a custom KB limit), and idev-tech uses binary quality optimization inside your browser to hit the exact file size while keeping maximum sharpness."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Is it safe to compress Aadhaar, PAN, or exam ID photos here?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. All image compression runs 100% locally in your browser's memory. Your photos and signatures are never uploaded to any server."
+                        }
+                    }
+                ]
+            }
+        ]
+    </script>
+</head>
+
+<body>
+
+<header role="banner">
+    <div class="container nav-wrap">
+        <a href="/" class="brand">idev-tech<span>.org.uk</span></a>
+        <nav class="nav-links" aria-label="Image Tools Navigation">
+            <a href="/">Dev Tools</a>
+            <a href="/image-resizer.html">Image Resizer</a>
+            <a href="/compress-image-kb.html" class="active">Compress to 20KB/50KB</a>
+            <a href="/passport-photo-maker.html">Passport Photo Maker</a>
+            <a href="/image-converter.html">JPG/PNG/WebP Converter</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>Compress Image to 20KB, 50KB &amp; 100KB Online</h1>
+    <p class="subtitle">Reduce photo and signature file size to an exact KB limit for online exam portals and forms—100% locally in your browser.</p>
+
+    <div class="card">
+        <div class="upload-box">
+            <input type="file" id="kbFileInput" accept="image/jpeg, image/png, image/webp" onchange="initImageUpload(event, compressToTargetKb)" class="hidden">
+            <label for="kbFileInput" class="btn btn-primary" style="cursor: pointer;">Select Photo to Compress</label>
+            <span id="origInfo" class="upload-hint">100% client-side — your ID photos and signatures never leave your device.</span>
+        </div>
+
+        <div id="toolWorkspace" class="hidden">
+            <div class="toolbar" style="border-radius: 8px; margin-bottom: 20px;">
+                <div class="controls-left">
+                    <div class="field-group">
+                        <label for="targetKbInput">Target Max Size (KB)</label>
+                        <input type="text" id="targetKbInput" value="50" oninput="compressToTargetKb()" style="width: 100px;">
+                    </div>
+                    <div style="display: flex; gap: 6px; padding-top: 14px;">
+                        <button onclick="setTargetKb(20)" class="btn btn-secondary btn-xs">20 KB (Signature)</button>
+                        <button onclick="setTargetKb(50)" class="btn btn-secondary btn-xs">50 KB (Exam Photo)</button>
+                        <button onclick="setTargetKb(100)" class="btn btn-secondary btn-xs">100 KB</button>
+                    </div>
+                </div>
+                <div class="controls-right">
+                    <a id="downloadBtn" class="btn btn-primary" download="compressed.jpg">Download Compressed Photo</a>
+                </div>
+            </div>
+
+            <div style="text-align: center; background: #f1f5f9; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                <p id="resultStats" style="font-weight: 600; color: #0f172a; margin-bottom: 12px;"></p>
+                <img id="previewImg" alt="Compressed preview" style="max-width: 100%; max-height: 380px; border-radius: 6px;">
+            </div>
+        </div>
+    </div>
+
+    <article class="guide">
+        <h2>Free Image Compressor for SSC, UPSC, IBPS &amp; Government Forms</h2>
+        <p style="margin-bottom: 12px;">
+            Most Indian competitive exam portals (SSC, UPSC, IBPS, RRB) and PAN/Passport applications require photographs between <strong>20KB and 50KB</strong> and signatures between <strong>10KB and 20KB</strong>. Unlike server-based compressors that store your personal ID documents online, <strong>idev-tech</strong> compresses your image right inside your browser using automatic binary quality search.
+        </p>
+
+        <h3 style="font-size: 1.05rem; color: #0f172a; margin: 16px 0 8px;">Frequently Asked Questions</h3>
+        <p><strong>How do I compress an image to 20KB or 50KB online without losing clarity?</strong><br>
+            Upload your photo, click the <strong>20 KB</strong> or <strong>50 KB</strong> preset button (or type any custom KB target), and the tool automatically balances JPEG quality and dimensions to stay strictly under your portal's KB limit.</p>
+
+        <p><strong>Is it safe to compress Aadhaar, PAN, or exam ID photos here?</strong><br>
+            Yes. Everything runs 100% locally inside your web browser—your documents never leave your device.</p>
+
+    </article>
+</main>
+
+<footer>
+    <div class="container footer-wrap">
+        <p>&copy; 2026 idev-tech (idev.org.uk). All processing runs locally in your browser.</p>
+        <div>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<canvas id="workCanvas" class="hidden"></canvas>
+<script src="image-studio.js"></script>
+</body>
+</html>
